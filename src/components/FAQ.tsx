@@ -3,7 +3,7 @@ import { useState } from "react";
 const faqs: { q: string; a: string }[] = [
   {
     q: "댕마실과 폴짝은 어디서 받을 수 있나요?",
-    a: "댕마실은 지금 App Store에서 무료로 받을 수 있어요. 폴짝은 App Store 심사 중이고, 승인되는 대로 공개합니다. 두 앱 모두 지금은 iPhone 전용입니다.",
+    a: "댕마실과 폴짝 모두 지금 App Store에서 무료로 받을 수 있어요. 두 앱 모두 지금은 iPhone 전용이고, 안드로이드는 준비 중입니다.",
   },
   {
     q: "앱이 우리 아이의 위치나 사진을 가져가나요?",
