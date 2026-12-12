@@ -5,11 +5,13 @@ import {
   NIGHTWARD_GITHUB,
   NIGHTWARD_GLAMA,
   NIGHTWARD_PAGE,
+  NIGHTWARD_TDQS,
+  POLJJAK_APP_STORE,
   POLJJAK_SITE,
   SDETCODE_SITE,
 } from "../data/links";
 
-type ProductStatus = "운영 중" | "App Store 심사 중" | "오픈소스 공개";
+type ProductStatus = "운영 중" | "오픈소스 공개";
 
 /** Each card wears its product's own colors, so the home page reads like the products do. */
 type Theme = "dangmasil" | "poljjak" | "dev" | "plain";
@@ -57,7 +59,7 @@ const apps: Product[] = [
     name: "폴짝",
     tag: "아이랑 갈 곳 · 나들이 기록 · iPhone",
     desc: "가까운 놀이터·키즈카페·어린이 공연·축제를 찾아 주고, 친구 가족에게 '같이 놀자' 초대장을 보내고, 다녀온 나들이를 집 위치가 드러나지 않는 카드 한 장으로 남겨요.",
-    status: "App Store 심사 중",
+    status: "운영 중",
     theme: "poljjak",
     icon: "/poljjak/img/icon.png",
     bullets: [
@@ -65,7 +67,10 @@ const apps: Product[] = [
       "같이 놀자 초대장 · 다둥이 함께 기록",
       "회원가입·자체 서버 없음 · 기록은 내 휴대폰에만",
     ],
-    links: [{ label: "소개 페이지", href: POLJJAK_SITE, primary: true }],
+    links: [
+      { label: "App Store에서 받기", href: POLJJAK_APP_STORE, primary: true },
+      { label: "소개 페이지", href: POLJJAK_SITE },
+    ],
   },
 ];
 
@@ -86,9 +91,9 @@ const quality: Product[] = [
       { label: "GitHub", href: NIGHTWARD_GITHUB },
     ],
     proof: {
-      source: "Glama MCP 디렉터리",
-      grade: "A",
-      detail: "도구 정의 품질 점수 4.5/5 · Official",
+      source: "AI 에이전트가 바로 이해하는 도구",
+      grade: NIGHTWARD_TDQS.grade,
+      detail: `Glama 도구 정의 품질 점수(TDQS) ${NIGHTWARD_TDQS.score} / 5 · ${NIGHTWARD_TDQS.scoredOn.slice(0, 7).replace("-", ".")} 채점`,
       href: NIGHTWARD_GLAMA,
     },
   },

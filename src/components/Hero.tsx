@@ -1,8 +1,8 @@
-import { DANGMASIL_APP_STORE } from "../data/links";
+import { DANGMASIL_APP_STORE, POLJJAK_APP_STORE } from "../data/links";
 
 const lineup = [
   { value: "댕마실", label: "강아지 산책 기록 · App Store 출시" },
-  { value: "폴짝", label: "아이 나들이 기록 · App Store 심사 중" },
+  { value: "폴짝", label: "아이 나들이 기록 · App Store 출시" },
   { value: "nightward", label: "AI 변경 회귀 게이트 · 오픈소스" },
   { value: "SDET Code", label: "테스트 자동화 · 운영 중" },
 ];
@@ -18,7 +18,7 @@ export default function Hero() {
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-20 w-full">
         <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-aqua/40 bg-aqua/10 text-aqua text-xs font-medium mb-7">
           <span className="w-1.5 h-1.5 rounded-full bg-aqua animate-pulse" />
-          댕마실 App Store 출시 · 폴짝 심사 중
+          댕마실 · 폴짝 App Store 출시
         </div>
 
         <h1 className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.05] mb-6">
@@ -49,6 +49,14 @@ export default function Hero() {
             className="px-7 py-3.5 rounded-full bg-white/8 text-white border border-white/20 hover:bg-white/15 transition-all"
           >
             댕마실 App Store에서 받기
+          </a>
+          <a
+            href={POLJJAK_APP_STORE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-7 py-3.5 rounded-full bg-white/8 text-white border border-white/20 hover:bg-white/15 transition-all"
+          >
+            폴짝 App Store에서 받기
           </a>
         </div>
 

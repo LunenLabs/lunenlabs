@@ -40,7 +40,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href={POLJJAK_SITE} {...ext} className={linkCls}>
-                  폴짝 (App Store 심사 중)
+                  폴짝 (운영 중)
                 </a>
               </li>
             </ul>
