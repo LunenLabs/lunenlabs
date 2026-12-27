@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Footer, { CONTACT_EMAIL, OPERATOR } from "./Footer";
 
 // Update this when the policy text changes.
-const EFFECTIVE_DATE = "2026년 11월 28일";
+const EFFECTIVE_DATE = "2026년 12월 27일";
 
 export default function Privacy() {
   useEffect(() => {
