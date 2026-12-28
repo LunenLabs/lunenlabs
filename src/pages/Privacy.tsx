@@ -15,7 +15,7 @@ export default function Privacy() {
             개인정보처리방침
           </h1>
           <p className="text-white/65 text-sm">
-            시행일자: 2026년 5월 3일 · 사업자: 루넨랩스 (등록 진행 중)
+            시행일자: 2026년 5월 3일 (운영자 표기 수정: 2026년 12월 28일) · 운영자: 루넨랩스 (개인 개발자)
           </p>
         </div>
       </header>
@@ -25,7 +25,7 @@ export default function Privacy() {
           <Intro />
           <Section title="1. 수집하는 개인정보 항목 및 수집 방법">
             <p>
-              루넨랩스(이하 '회사')는 lunenlabs.com을 통한 사전가입 신청 시 다음 항목을
+              루넨랩스(이하 '운영자')는 lunenlabs.com을 통한 사전가입 신청 시 다음 항목을
               수집합니다.
             </p>
             <Table
@@ -59,7 +59,7 @@ export default function Privacy() {
 
           <Section title="4. 개인정보의 제3자 제공 (개인정보보호법 §17)">
             <p>
-              회사는 이용자의 사전 동의 없이 개인정보를 외부에 제공하지 않습니다.
+              운영자는 이용자의 사전 동의 없이 개인정보를 외부에 제공하지 않습니다.
               다만, 다음의 경우는 예외로 합니다.
             </p>
             <ul className="list-disc pl-6 space-y-2 mt-2">
@@ -70,7 +70,7 @@ export default function Privacy() {
 
           <Section title="5. 개인정보처리의 위탁">
             <p>
-              회사는 현재 개인정보 처리 업무를 외부에 위탁하고 있지 않습니다. 향후 위탁이
+              운영자는 현재 개인정보 처리 업무를 외부에 위탁하고 있지 않습니다. 향후 위탁이
               필요한 경우 본 방침을 통해 사전 고지하고, 필요 시 별도 동의를 받겠습니다.
             </p>
           </Section>
@@ -108,8 +108,8 @@ export default function Privacy() {
           <Section title="8. 개인정보 보호책임자">
             <Table
               rows={[
-                ["성명", "류진형"],
-                ["직책", "루넨랩스 대표예정자 · 개인정보 보호책임자"],
+                ["성명", "류정현"],
+                ["직책", "루넨랩스 운영자(개인 개발자) · 개인정보 보호책임자"],
                 ["이메일", "jhryu115@gmail.com"],
               ]}
             />
@@ -130,7 +130,7 @@ export default function Privacy() {
 function Intro() {
   return (
     <p className="text-mist">
-      루넨랩스(LunenLabs, 이하 "회사")는 「개인정보보호법」을 준수하며, 정보주체의
+      루넨랩스(LunenLabs, 이하 "운영자")는 「개인정보보호법」을 준수하며, 정보주체의
       개인정보 보호 및 권익 보호를 위해 본 개인정보처리방침을 수립 · 공개합니다.
     </p>
   );

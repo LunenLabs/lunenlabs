@@ -26,14 +26,14 @@ export default function Hero() {
           작은 일상과 단단한 코드를
           <br />
           <span className="bg-gradient-to-r from-aqua to-aqua-light bg-clip-text text-transparent">
-            만드는 스튜디오
+            만드는 개인 프로젝트
           </span>
         </h1>
 
         <p className="text-white/75 text-lg sm:text-xl max-w-2xl leading-relaxed mb-10">
           루넨랩스(LunenLabs)는 강아지 산책과 아이 나들이를 기록하는 앱,
           AI 시대에도 소프트웨어가 조용히 망가지지 않도록 지키는 품질 도구, 그리고
-          브라우저에서 바로 하는 웹 게임을 만드는 한국의 소프트웨어 스튜디오입니다.
+          브라우저에서 바로 하는 웹 게임을 모아 둔 곳입니다. 개인 개발자가 직접 만들고 운영합니다.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 mb-14">

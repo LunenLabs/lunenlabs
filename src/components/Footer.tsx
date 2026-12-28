@@ -25,7 +25,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed text-white/55">
-              작은 일상과 단단한 코드를 만드는 스튜디오
+              작은 일상과 단단한 코드를 만드는 개인 프로젝트
             </p>
           </div>
 
@@ -74,11 +74,11 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-white font-semibold mb-4 text-sm">회사</h4>
+            <h4 className="text-white font-semibold mb-4 text-sm">소개</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <a href="/#about" className={linkCls}>
-                  회사 소개
+                  루넨랩스 소개
                 </a>
               </li>
               <li>
@@ -90,9 +90,6 @@ export default function Footer() {
                 <a href={`mailto:${CONTACT_EMAIL}`} className={linkCls}>
                   연락처: {CONTACT_EMAIL}
                 </a>
-              </li>
-              <li className="text-white/45 text-xs">
-                사업자등록 진행 중 (2026)
               </li>
             </ul>
           </div>
@@ -125,7 +122,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-7 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-white/45">
-          <div>© 2026 LunenLabs. All rights reserved.</div>
+          <div>© 2026 LunenLabs.</div>
           <div>Made with care in Seoul, Korea.</div>
         </div>
       </div>

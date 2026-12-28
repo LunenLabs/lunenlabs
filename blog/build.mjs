@@ -97,7 +97,7 @@ function page({ title, description, path, body, type = "website", image, date, n
     datePublished: date,
     inLanguage: "ko",
     mainEntityOfPage: canonical,
-    author: { "@type": "Organization", name: "LunenLabs", url: "https://www.lunenlabs.com/" },
+    author: { "@type": "Person", name: "LunenLabs", url: "https://www.lunenlabs.com/" },
   };
   const nav = projects
     .map((p) => `<a href="${url(p.id)}"${p.id === project ? ' aria-current="true"' : ""}>${esc(p.name)}</a>`)
@@ -134,7 +134,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\
 ${body}
 </main>
 <footer class="foot"><div class="wrap">
-<p>루넨랩스가 제품을 만들면서 배운 것을 적는 곳입니다.</p>
+<p>개인 프로젝트를 만들면서 배운 것을 적는 곳입니다.</p>
 <p><a href="https://www.lunenlabs.com/">루넨랩스 홈</a><a href="${url("rss.xml")}">RSS</a></p>
 </div></footer>
 </body>

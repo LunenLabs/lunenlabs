@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 /**
  * nightward 페이지 전용 Header.
  * PT Header를 미러링하되, nightward 고유 톤(다크 ink 배경 / 모노 악센트)으로.
- * 좌측에 모회사 LunenLabs 로고(홈 복귀) 유지.
+ * 좌측에 LunenLabs 로고(홈 복귀) 유지.
  */
 export default function TwHeader() {
   const [scrolled, setScrolled] = useState(false);

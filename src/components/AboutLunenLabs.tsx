@@ -70,19 +70,14 @@ export default function AboutLunenLabs() {
             {
               k: "운영 방식",
               v: "직접 만들고, 직접 운영합니다",
-              note: "기획 · 개발 · 스토어 출시 · 문의 응대까지 한 곳에서 책임집니다",
-            },
-            {
-              k: "법인 상태",
-              v: "사업자등록 진행 중",
-              note: "제품 운영에 맞춰 진행",
+              note: "기획 · 개발 · 스토어 출시 · 문의 응대까지 개인 개발자가 맡습니다",
             },
           ].map((item, i) => (
             <div
               key={i}
               className={`bg-white border border-line rounded-2xl p-6 ${
-                i < 3 ? "lg:col-span-2" : "lg:col-span-3"
-              } ${i === 4 ? "sm:col-span-2" : ""}`}
+                i < 3 ? "lg:col-span-2" : "lg:col-span-6"
+              }`}
             >
               <div className="text-mist text-xs uppercase tracking-wider mb-2">
                 {item.k}

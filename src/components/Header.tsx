@@ -39,7 +39,7 @@ export default function Header() {
         </a>
         <nav className="hidden md:flex items-center gap-7 text-sm">
           {[
-            { id: "about", label: "회사 소개" },
+            { id: "about", label: "소개" },
             { id: "track-apps", label: "앱" },
             { id: "track-quality", label: "개발 도구" },
             { id: "track-games", label: "게임" },
