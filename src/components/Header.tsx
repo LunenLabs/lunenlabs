@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { DANGMASIL_APP_STORE } from "../data/links";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -55,14 +54,6 @@ export default function Header() {
               {it.label}
             </button>
           ))}
-          <a
-            href={DANGMASIL_APP_STORE}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2 rounded-full bg-aqua text-navy-deep font-semibold text-sm hover:bg-aqua-dark hover:text-white transition-all"
-          >
-            댕마실 받기
-          </a>
         </nav>
         <button
           onClick={() => scrollTo("products")}
