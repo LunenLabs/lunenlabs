@@ -1,6 +1,6 @@
 ---
 title: 느린 AI 작업을 뒤로 보내기, Celery 재시도와 감시
-summary: 채점 결과는 바로 보여 주고 AI 피드백은 뒤에서 만드는 구조입니다. 재시도 간격이 설정대로 늘지 않는 함정과 워커가 멈춘 것을 알아내는 방법을 정리했습니다.
+summary: 채점 결과는 바로 보여 주고 AI 피드백은 뒤에서 만드는 구조입니다. 재시도 간격이 설정대로 늘지 않던 함정과 워커가 멈춘 것을 알아내는 방법을 정리했습니다.
 date: 2026-12-28
 order: 4
 ---
@@ -29,7 +29,7 @@ AI 호출은 한 번마다 비용이 들기 때문에 이 두 줄이 돈도 아�
 
 ## 재시도 간격이 늘지 않는 함정
 
-AI 서비스가 잠깐 불안할 때 모든 작업이 동시에 다시 시도하면 상황이 더 나빠집니다. 그래서 간격을 점점 늘리는 설정을 넣습니다. SDET Code의 작업은 이런 모양입니다.
+AI 서비스가 잠깐 불안할 때 모든 작업이 동시에 다시 시도하면 상황이 더 나빠집니다. 그래서 간격을 점점 늘리는 설정을 넣습니다. SDET Code의 작업은 이런 모양이었습니다.
 
 ```python
 @app.task(bind=True, max_retries=3, default_retry_delay=60,
@@ -50,12 +50,12 @@ def process(self, submission_id):
 
 > `retry_backoff`와 `retry_jitter`는 `autoretry_for`로 자동 재시도할 때만 쓰입니다. `self.retry()`를 직접 부르면 `default_retry_delay`가 그대로 적용됩니다.
 
-직접 부르면서 간격을 늘리려면 계산해서 넘깁니다.
+직접 부르면서 간격을 늘리려면 계산해서 넘깁니다. SDET Code도 이렇게 고쳤습니다.
 
 ```python
 import random
 
-delay = min(600, 30 * 2 ** self.request.retries)
+delay = min(600, 60 * 2 ** self.request.retries)
 raise self.retry(exc=e, countdown=random.uniform(delay / 2, delay))
 ```
 
