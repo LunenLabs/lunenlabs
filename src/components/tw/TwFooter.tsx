@@ -14,7 +14,7 @@ export default function TwFooter() {
         <div className="flex items-center gap-2">
           <span className="w-6 h-6 rounded-full bg-gradient-to-br from-navy to-aqua" aria-hidden />
           <span className="text-white font-semibold tracking-tight">LunenLabs</span>
-          <span className="text-white/40">· software studio, Seoul</span>
+          <span className="text-white/40">· personal projects, Seoul</span>
         </div>
         <nav className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <a href={GITHUB} {...ext} className={linkCls}>
