@@ -29,11 +29,30 @@ a { color: inherit; }
 .intro h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.18; font-weight: 800; }
 .intro p { margin-top: 20px; color: var(--soft); font-size: 18px; }
 
+/* Types: one row to switch between all posts and one type. */
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.pick a { padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--navy); font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.pick a:hover { border-color: var(--navy); }
+.pick a[aria-current] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pick span { font-weight: 400; opacity: 0.75; }
+.meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.types { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.types a { text-underline-offset: 4px; }
+.pick .all-tags { border-color: transparent; padding-left: 8px; padding-right: 8px; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Tags: always written with #, so they do not look like types. */
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 14px; }
+.tags a { text-decoration: none; }
+.tags a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.band .tags { margin-top: 8px; font-size: 15px; }
+.tags.big { gap: 14px 28px; padding-bottom: 96px; font-size: 20px; font-weight: 600; color: var(--navy); }
+.tags.big span { font-size: 16px; font-weight: 400; color: var(--soft); }
+
 /* Cards: the whole card opens the post, the colored strip on top opens the project. */
 .cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; padding-bottom: 96px; }
-.cards li { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
-.cards li:hover { border-color: var(--navy); }
-.cards li > :not(.tag) { margin-left: 20px; margin-right: 20px; }
+.cards > li { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.cards > li:hover { border-color: var(--navy); }
+.cards > li > :not(.tag) { margin-left: 20px; margin-right: 20px; }
 .tag { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 20px; background: var(--c); color: var(--on); font-weight: 700; font-size: 16px; text-decoration: none; }
 .tag:hover { text-decoration: underline; text-underline-offset: 4px; }
 .tag img { width: 30px; height: 30px; border-radius: 7px; }
@@ -41,12 +60,17 @@ a { color: inherit; }
 .cards h2 { margin-top: 20px; font-size: 20px; line-height: 1.4; }
 .cards h2 a { text-decoration: none; }
 .cards h2 a::after { content: ""; position: absolute; inset: 0; }
-.cards li:hover h2 a { text-decoration: underline; text-underline-offset: 4px; }
+.cards > li:hover h2 a { text-decoration: underline; text-underline-offset: 4px; }
 .cards .tag:hover ~ h2 a { text-decoration: none; }
 .cards h2 a:focus-visible { outline: 0; }
-.cards li:has(h2 a:focus-visible) { outline: 3px solid #00a894; outline-offset: 3px; }
+.cards > li:has(h2 a:focus-visible) { outline: 3px solid #00a894; outline-offset: 3px; }
 .cards p { margin-top: 10px; font-size: 16px; line-height: 1.65; }
-.cards time { margin-top: auto; padding: 16px 0 20px; font-size: 14px; color: var(--soft); }
+.cards .meta { margin-top: auto; padding: 16px 0 2px; font-size: 14px; color: var(--soft); }
+.cards .tags { padding-bottom: 18px; color: var(--soft); }
+.cards .tags a { position: relative; z-index: 1; display: inline-block; padding: 3px 0; }
+.cards .meta:last-child { padding-bottom: 20px; }
+.cards .types a { position: relative; z-index: 1; padding: 4px 0; }
+.cards .types a:hover { color: var(--navy); }
 .shelf { padding-top: 48px; }
 .band img { border-radius: 10px; display: block; }
 
@@ -64,7 +88,7 @@ a { color: inherit; }
 .band .wrap { padding-top: 48px; padding-bottom: 48px; }
 .band h1 { color: inherit; margin-top: 18px; font-size: clamp(29px, 4.6vw, 46px); line-height: 1.25; font-weight: 800; max-width: 20em; }
 .band p { margin-top: 14px; font-size: 18px; line-height: 1.65; max-width: 38em; }
-.band time { display: block; margin-top: 18px; font-size: 15px; }
+.band .meta { margin-top: 18px; font-size: 15px; }
 .up { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
 .up:hover { text-decoration: underline; }
 .up img { width: 32px; height: 32px; border-radius: 8px; }

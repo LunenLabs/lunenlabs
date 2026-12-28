@@ -21,6 +21,8 @@ const LANGS = ["python", "typescript", "javascript", "tsx", "json", "yaml", "tom
 
 const problems = [];
 const projects = JSON.parse(await readFile(join(HERE, "projects.json"), "utf8"));
+const types = JSON.parse(await readFile(join(HERE, "types.json"), "utf8"));
+const tags = JSON.parse(await readFile(join(HERE, "tags.json"), "utf8"));
 
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -42,7 +44,14 @@ function parsePost(raw, file) {
   for (const k of ["title", "summary", "date"]) if (!meta[k]) throw new Error(`${file}: "${k}" is missing`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`${file}: date must be YYYY-MM-DD`);
   problems.push(...checkText(raw).map((x) => `${file}: ${x}`));
-  return { ...meta, body: m[2] };
+  // A post without a type or tags is still published; it is only missing from those lists.
+  const pick = (field, known, from) => {
+    const ids = [...new Set((meta[field] ?? "").split(",").map((x) => x.trim()).filter(Boolean))];
+    if (!ids.length) console.warn(`blog: ${file} has no ${field}`);
+    for (const id of ids) if (!known.some((x) => x.id === id)) problems.push(`${file}: "${id}" is not in blog/${from} (${field})`);
+    return known.filter((x) => ids.includes(x.id));
+  };
+  return { ...meta, types: pick("type", types, "types.json"), tags: pick("tags", tags, "tags.json"), body: m[2] };
 }
 
 const highlighter = await createHighlighter({ themes: [THEME], langs: LANGS });
@@ -144,13 +153,18 @@ const list = (posts, level) =>
     )
     .join("")}</ul>`;
 
-// Post cards. On the home page each one also carries its project's name and color.
+const typeUrl = (x) => url(`type/${x.id}`);
+const typeLinks = (t) => (t.types.length ? `<span class="types">${t.types.map((x) => `<a href="${typeUrl(x)}">${esc(x.name)}</a>`).join("")}</span>` : "");
+const tagUrl = (x) => url(`tag/${x.id}`);
+const tagLinks = (t) => (t.tags.length ? `<ul class="tags" aria-label="태그">${t.tags.map((x) => `<li><a href="${tagUrl(x)}">#${esc(x.name)}</a></li>`).join("")}</ul>` : "");
+
+// Post cards. On pages that mix projects each one also carries its project's name and color.
 const cards = (posts, level, label) =>
   `<ul class="cards">${posts
     .map((t) => {
       const p = projects.find((x) => t.path.startsWith(`${x.id}/`));
       const tag = label ? `<a class="tag" href="${url(p.id)}">${icon(p)}${esc(p.name)}</a>` : "";
-      return `<li ${paint(p)}>${tag}<h${level}><a href="${url(t.path)}">${esc(t.title)}</a></h${level}><p>${esc(t.summary)}</p><time datetime="${t.date}">${dateKo(t.date)}</time></li>`;
+      return `<li ${paint(p)}>${tag}<h${level}><a href="${url(t.path)}">${esc(t.title)}</a></h${level}><p>${esc(t.summary)}</p><div class="meta"><time datetime="${t.date}">${dateKo(t.date)}</time>${typeLinks(t)}</div>${tagLinks(t)}</li>`;
     })
     .join("")}</ul>`;
 
@@ -179,8 +193,22 @@ for (const p of projects) {
 for (const d of await readdir(join(HERE, "posts")))
   if (!projects.some((p) => p.id === d)) throw new Error(`blog/posts/${d}: not in projects.json`);
 
+const live = projects.filter((p) => p.posts.length);
+const newest = byDayInTurns(live.map((p) => p.posts));
+const liveTypes = types.map((x) => ({ ...x, posts: newest.filter((t) => t.types.some((y) => y.id === x.id)) })).filter((x) => x.posts.length);
+const liveTags = tags
+  .map((x) => ({ ...x, posts: newest.filter((t) => t.tags.some((y) => y.id === x.id)) }))
+  .filter((x) => x.posts.length)
+  .sort((a, b) => b.posts.length - a.posts.length || a.name.localeCompare(b.name, "ko"));
+
+// The row that switches between all posts and one type.
+const typeNav = (current) =>
+  `<nav class="pick" aria-label="유형">${[{ name: "전체", posts: newest, href: url() }, ...liveTypes.map((x) => ({ ...x, href: typeUrl(x) }))]
+    .map((x) => `<a href="${x.href}"${x.id === current ? ' aria-current="page"' : ""}>${esc(x.name)} <span>${x.posts.length}</span></a>`)
+    .join("")}<a class="all-tags" href="${url("tag")}">태그로 찾기</a></nav>`;
+
 // Every link and picture has to exist: a page of this blog, or a file under public/.
-const pages = new Set(["/", ...projects.flatMap((p) => (p.posts.length ? [`/${p.id}`, ...p.posts.map((t) => `/${t.path}`)] : []))]);
+const pages = new Set(["/", "/tag", ...liveTypes.map((x) => `/type/${x.id}`), ...liveTags.map((x) => `/tag/${x.id}`), ...projects.flatMap((p) => (p.posts.length ? [`/${p.id}`, ...p.posts.map((t) => `/${t.path}`)] : []))]);
 const exists = (path) => pages.has(path) || (/\.\w+$/.test(path) && existsSync(join(ROOT, "public", path)));
 for (const t of projects.flatMap((p) => p.posts)) problems.push(...checkLinks(t.body, t.image, exists).map((x) => `${t.file}: ${x}`));
 if (problems.length) throw new Error(`blog: fix these before publishing\n${problems.join("\n")}`);
@@ -190,6 +218,8 @@ const middleware = await readFile(join(ROOT, "middleware.ts"), "utf8");
 const known = projects.map((p) => p.id).join("|");
 if (middleware.split(`(${known})`).length !== 3)
   throw new Error(`middleware.ts: both project matchers must list (${known})`);
+for (const m of ['"/type/:type([a-z0-9-]+)"', '"/tag"', '"/tag/:tag([a-z0-9-]+)"'])
+  if (!middleware.includes(m)) throw new Error(`middleware.ts: the matcher ${m} is missing`);
 
 async function write(path, html) {
   const file = join(OUT, path);
@@ -197,7 +227,6 @@ async function write(path, html) {
   await writeFile(file, html);
 }
 
-const live = projects.filter((p) => p.posts.length);
 await write(
   "index.html",
   page({
@@ -206,9 +235,43 @@ await write(
     path: "",
     body: `<div class="wrap intro"><h1>제품을 만든 방법을<br>프로젝트별로 적습니다</h1>
 <p>실제 코드에서 가져온 예제와 만들다가 막혔던 곳을 함께 적습니다.</p></div>
-<div class="wrap">${cards(byDayInTurns(live.map((p) => p.posts)), 2, true)}</div>`,
+<div class="wrap">${typeNav()}${cards(newest, 2, true)}</div>`,
   }),
 );
+
+for (const x of liveTypes)
+  await write(
+    `type/${x.id}/index.html`,
+    page({
+      title: `${x.name} 글 모음`,
+      description: `${x.what}. 이 유형의 글 ${x.posts.length}편을 모았습니다.`,
+      path: `type/${x.id}`,
+      body: `<div class="wrap intro"><h1>${esc(x.name)}</h1><p>${esc(x.what)}</p></div>
+<div class="wrap">${typeNav(x.id)}${cards(x.posts, 2, true)}</div>`,
+    }),
+  );
+
+await write(
+  "tag/index.html",
+  page({
+    title: "태그",
+    description: `루넨랩스 블로그의 글을 ${liveTags.slice(0, 6).map((x) => x.name).join(", ")} 같은 태그로 찾습니다.`,
+    path: "tag",
+    body: `<div class="wrap intro"><h1>태그</h1><p>글에 나오는 기술과 주제로 찾습니다.</p></div>
+<div class="wrap"><ul class="tags big">${liveTags.map((x) => `<li><a href="${tagUrl(x)}">#${esc(x.name)} <span>${x.posts.length}</span></a></li>`).join("")}</ul></div>`,
+  }),
+);
+for (const x of liveTags)
+  await write(
+    `tag/${x.id}/index.html`,
+    page({
+      title: `#${x.name} 글 모음`,
+      description: `루넨랩스 블로그에서 ${x.name} 태그가 붙은 글 ${x.posts.length}편: ${x.posts.slice(0, 2).map((t) => t.title).join(", ")}`,
+      path: `tag/${x.id}`,
+      body: `<div class="wrap intro"><h1>#${esc(x.name)}</h1><p>이 태그가 붙은 글 ${x.posts.length}편입니다. <a href="${url("tag")}">모든 태그 보기</a></p></div>
+<div class="wrap">${cards(x.posts, 2, true)}</div>`,
+    }),
+  );
 
 for (const p of live) {
   const go = p.link ? `<a class="go" href="${p.link}">${esc(p.linkLabel)}</a>` : "";
@@ -237,7 +300,7 @@ for (const p of live) {
         date: t.date,
         project: p.id,
         body: `<article ${paint(p)}>
-<header class="band"><div class="wrap"><a class="up" href="${url(p.id)}">${icon(p)}${esc(p.name)}</a><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p><time datetime="${t.date}">${dateKo(t.date)}</time></div></header>
+<header class="band"><div class="wrap"><a class="up" href="${url(p.id)}">${icon(p)}${esc(p.name)}</a><h1>${esc(t.title)}</h1><p>${esc(t.summary)}</p><div class="meta"><time datetime="${t.date}">${dateKo(t.date)}</time>${typeLinks(t)}</div>${tagLinks(t)}</div></header>
 <div class="wrap read">
 <nav class="toc" aria-label="이 글의 차례"><ol>${toc.map((h) => `<li><a href="#${h.id}">${h.html}</a></li>`).join("")}</ol></nav>
 <div class="prose">
@@ -265,7 +328,7 @@ await write(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${["", ...live.map((p) => p.id)].map((x) => `<url><loc>${SITE}/${x}</loc></url>`).join("\n")}
+${["", ...live.map((p) => p.id), ...liveTypes.map((x) => `type/${x.id}`), "tag", ...liveTags.map((x) => `tag/${x.id}`)].map((x) => `<url><loc>${SITE}/${x}</loc></url>`).join("\n")}
 ${all.map((t) => `<url><loc>${SITE}/${t.path}</loc><lastmod>${t.date}</lastmod></url>`).join("\n")}
 </urlset>
 `,
