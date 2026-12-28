@@ -13,6 +13,10 @@ export const POLJJAK_APP_STORE =
 export const POLJJAK_SITE = "https://poljjak.lunenlabs.com/";
 export const POLJJAK_EMAIL = "poljjak@lunenlabs.com";
 
+// Web game: it opens in the browser, no install and no sign-up.
+export const TAECHO_SITE = "https://taecho.lunenlabs.com/";
+export const TAECHO_PLAY = "https://taecho.lunenlabs.com/play.html?go=1";
+
 export const NIGHTWARD_PAGE = "/nightward";
 export const NIGHTWARD_GITHUB = "https://github.com/LunenLabs/nightward";
 // Glama listing and its score: one source, shared with the nightward page.

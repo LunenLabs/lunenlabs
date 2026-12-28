@@ -4,7 +4,8 @@ const lineup = [
   { value: "댕마실", label: "강아지 산책 기록 · App Store 출시" },
   { value: "폴짝", label: "아이 나들이 기록 · App Store 출시" },
   { value: "nightward", label: "AI 변경 회귀 게이트 · 오픈소스" },
-  { value: "SDET Code", label: "테스트 자동화 · 운영 중" },
+  { value: "SDET Code", label: "QA 훈련 플랫폼 · 출시 준비 중" },
+  { value: "태초", label: "문명 웹 게임 · 무료 공개" },
 ];
 
 export default function Hero() {
@@ -30,9 +31,9 @@ export default function Hero() {
         </h1>
 
         <p className="text-white/75 text-lg sm:text-xl max-w-2xl leading-relaxed mb-10">
-          루넨랩스(LunenLabs)는 강아지 산책과 아이 나들이를 기록하는 앱, 그리고
-          AI 시대에도 소프트웨어가 조용히 망가지지 않도록 지키는 품질 도구를 만드는
-          한국의 소프트웨어 스튜디오입니다.
+          루넨랩스(LunenLabs)는 강아지 산책과 아이 나들이를 기록하는 앱,
+          AI 시대에도 소프트웨어가 조용히 망가지지 않도록 지키는 품질 도구, 그리고
+          브라우저에서 바로 하는 웹 게임을 만드는 한국의 소프트웨어 스튜디오입니다.
         </p>
 
         <div className="flex flex-wrap items-center gap-3 mb-14">
@@ -60,13 +61,13 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-5 max-w-3xl">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-5 max-w-5xl">
           {lineup.map((s) => (
             <div key={s.value}>
               <div className="text-aqua text-xl sm:text-2xl font-bold mb-1">
                 {s.value}
               </div>
-              <div className="text-white/55 text-xs sm:text-sm leading-snug">
+              <div className="text-white/55 text-xs sm:text-sm leading-snug break-keep">
                 {s.label}
               </div>
             </div>

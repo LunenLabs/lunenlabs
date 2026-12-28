@@ -9,12 +9,14 @@ import {
   POLJJAK_APP_STORE,
   POLJJAK_SITE,
   SDETCODE_SITE,
+  TAECHO_PLAY,
+  TAECHO_SITE,
 } from "../data/links";
 
-type ProductStatus = "운영 중" | "오픈소스 공개";
+type ProductStatus = "운영 중" | "오픈소스 공개" | "무료 공개" | "정식 출시 준비 중";
 
 /** Each card wears its product's own colors, so the home page reads like the products do. */
-type Theme = "dangmasil" | "poljjak" | "dev" | "plain";
+type Theme = "dangmasil" | "poljjak" | "dev" | "plain" | "taecho";
 
 type ProductLink = {
   label: string;
@@ -31,6 +33,8 @@ type Product = {
   status: ProductStatus;
   theme: Theme;
   icon?: string;
+  /** A real screen of the product. A card with a cover spans the full row. */
+  cover?: { src: string; alt: string; width: number; height: number };
   bullets: string[];
   links: ProductLink[];
   /** An outside evaluation worth showing, quoted as the source states it. */
@@ -99,16 +103,42 @@ const quality: Product[] = [
   },
   {
     name: "SDET Code",
-    tag: "B2B 테스트 자동화",
-    desc: "SaaS 제품을 위한 테스트 자동화 컨설팅입니다. 테스트 전략부터 자동화 구축, 유지보수까지 맡아 배포할 때마다 핵심 동작이 그대로인지 확인합니다.",
-    status: "운영 중",
+    tag: "QA 엔지니어를 위한 실전 훈련 플랫폼 · 웹",
+    desc: "AI가 쓴 코드에서 버그를 찾아내고, 직접 짠 테스트가 버그를 얼마나 잡아내는지 점수로 확인하는 플랫폼입니다. 지금은 서비스를 멈추고 정식 출시를 준비하고 있습니다.",
+    status: "정식 출시 준비 중",
     theme: "plain",
     bullets: [
-      "테스트 전략 수립 · 자동화 구축 · 유지보수",
-      "글로벌 SaaS 클라이언트 대상",
+      "AI Verifier: AI가 만든 코드를 검토해 틀린 곳 찾기",
+      "뮤테이션 테스트: 일부러 버그를 심은 코드로 pytest 테스트 채점",
       "여기서 쌓은 회귀 검증 노하우가 nightward로",
     ],
     links: [{ label: "sdetcode.com 방문", href: SDETCODE_SITE, primary: true }],
+  },
+];
+
+const games: Product[] = [
+  {
+    name: "태초",
+    tag: "부족을 이끄는 문명 게임 · 웹",
+    desc: "부족장이 되어 구석기 부족을 나라로 키우는 게임입니다. 정해진 기술 트리가 없어서, 사람들이 돌을 내리치고 불을 다루며 스스로 발견하는 순서가 세계마다 달라집니다.",
+    status: "무료 공개",
+    theme: "taecho",
+    icon: "/games/taecho-icon.svg",
+    cover: {
+      src: "/games/taecho.jpg",
+      alt: "태초 게임 화면. 바닷가에 자리 잡은 부족의 마을과 이웃 부족들이 지도에 보인다",
+      width: 1100,
+      height: 594,
+    },
+    bullets: [
+      "전쟁·혼인·동맹·개척을 직접 결정하고, 작은 일은 참모에게",
+      "날마다 모두가 같은 땅에서 겨루는 '오늘의 부족'",
+      "설치·회원가입 없음 · 한 판에 10분쯤",
+    ],
+    links: [
+      { label: "바로 시작하기", href: TAECHO_PLAY, primary: true },
+      { label: "소개 페이지", href: TAECHO_SITE },
+    ],
   },
 ];
 
@@ -132,6 +162,13 @@ const groups: {
     title: "소프트웨어 품질을 지킵니다",
     desc: "SDET Code에서 쌓은 회귀 검증 노하우가 오픈소스 nightward로 이어졌습니다. AI가 코드를 고치는 시대에도 '사람이 승인한 동작만 내보낸다'는 원칙을 지킵니다.",
     products: quality,
+  },
+  {
+    id: "track-games",
+    eyebrow: "Track 03 · 웹 게임",
+    title: "브라우저에서 바로 하는 게임을 만듭니다",
+    desc: "설치나 회원가입 없이 링크만 열면 무료로 할 수 있습니다.",
+    products: games,
   },
 ];
 
@@ -188,6 +225,17 @@ const themeStyle: Record<
     primary: "bg-navy text-white hover:bg-navy-soft",
     secondary: "text-navy border-line hover:bg-white",
   },
+  // Colors come from the game's own page.
+  taecho: {
+    card: "bg-[#2A1D12] border-[#D9A05B]/40",
+    title: "text-[#F3E4C9]",
+    tag: "text-[#E3B24A]",
+    body: "text-[#D9C3A0]",
+    dot: "bg-[#E3B24A]",
+    badge: "bg-[#E3B24A]/15 text-[#E3B24A]",
+    primary: "bg-[#C8371E] text-white hover:bg-[#DB4A30]",
+    secondary: "text-[#F3E4C9] border-[#F3E4C9]/35 hover:bg-white/10",
+  },
 };
 
 function ProductLinkButton({ l, s }: { l: ProductLink; s: (typeof themeStyle)[Theme] }) {
@@ -210,8 +258,21 @@ function ProductCard({ p }: { p: Product }) {
   const s = themeStyle[p.theme];
   return (
     <article
-      className={`relative flex flex-col rounded-3xl p-7 sm:p-8 border transition-all ${s.card}`}
+      className={`relative rounded-3xl p-7 sm:p-8 border transition-all ${s.card} ${
+        p.cover ? "md:col-span-2 grid lg:grid-cols-2 gap-7 lg:gap-9 lg:items-center" : "flex flex-col"
+      }`}
     >
+      {p.cover && (
+        <img
+          src={p.cover.src}
+          alt={p.cover.alt}
+          width={p.cover.width}
+          height={p.cover.height}
+          loading="lazy"
+          className="w-full h-auto rounded-2xl border border-white/10 lg:order-last"
+        />
+      )}
+      <div className="flex flex-col grow min-w-0">
       {p.theme === "dev" && (
         <div className="self-start inline-flex items-center gap-1.5 mb-4 px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-aqua text-[11px] font-semibold tracking-wide uppercase font-mono">
           <span className="w-1.5 h-1.5 rounded-full bg-aqua" aria-hidden />
@@ -279,6 +340,7 @@ function ProductCard({ p }: { p: Product }) {
           <ProductLinkButton key={l.href} l={l} s={s} />
         ))}
       </div>
+      </div>
     </article>
   );
 }
@@ -292,16 +354,16 @@ export default function ProductLineup() {
             Products
           </div>
           <h2 className="text-4xl sm:text-5xl font-bold text-navy mb-6 leading-tight">
-            두 개의 트랙으로 <br className="hidden sm:block" />
+            세 개의 트랙으로 <br className="hidden sm:block" />
             만들고 운영합니다.
           </h2>
           <p className="text-mist text-lg leading-relaxed">
             반려견·아이와 보내는 바깥 시간을 기록하는{" "}
-            <strong className="text-navy">일상 기록 앱</strong>(댕마실 · 폴짝), 그리고
+            <strong className="text-navy">일상 기록 앱</strong>(댕마실 · 폴짝),
             소프트웨어가 조용히 망가지지 않도록 지키는{" "}
             <strong className="text-navy">품질 엔지니어링</strong>(nightward · SDET
-            Code). 한쪽은 사람들의 일상을, 다른 한쪽은 그 일상을 떠받치는 코드를
-            지킵니다.
+            Code), 그리고 브라우저에서 바로 즐기는{" "}
+            <strong className="text-navy">웹 게임</strong>(태초)을 만듭니다.
           </p>
         </div>
 

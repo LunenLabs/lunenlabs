@@ -50,7 +50,7 @@ export default function AboutLunenLabs() {
           ))}
         </div>
 
-        <div className="mt-16 grid sm:grid-cols-2 gap-6">
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-6 gap-6">
           {[
             {
               k: "Track 01 · 일상 기록 앱",
@@ -60,7 +60,12 @@ export default function AboutLunenLabs() {
             {
               k: "Track 02 · 품질 엔지니어링",
               v: "SDET Code · nightward",
-              note: "테스트 자동화 서비스와 오픈소스 회귀 게이트",
+              note: "QA 훈련 플랫폼과 오픈소스 회귀 게이트",
+            },
+            {
+              k: "Track 03 · 웹 게임",
+              v: "태초",
+              note: "설치 없이 브라우저에서 바로 하는 무료 문명 게임",
             },
             {
               k: "운영 방식",
@@ -75,7 +80,9 @@ export default function AboutLunenLabs() {
           ].map((item, i) => (
             <div
               key={i}
-              className="bg-white border border-line rounded-2xl p-6"
+              className={`bg-white border border-line rounded-2xl p-6 ${
+                i < 3 ? "lg:col-span-2" : "lg:col-span-3"
+              } ${i === 4 ? "sm:col-span-2" : ""}`}
             >
               <div className="text-mist text-xs uppercase tracking-wider mb-2">
                 {item.k}
