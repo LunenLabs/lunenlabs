@@ -42,17 +42,17 @@
       h1 { font-size: 76px; line-height: 1.1; font-weight: 800; }
       h1 .accent { background: linear-gradient(90deg, #00C9B0, #E0FAF5); -webkit-background-clip: text; background-clip: text; color: transparent; }
       .sub { margin-top: 22px; font-size: 26px; color: rgba(255,255,255,0.7); font-weight: 500; }
-      .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
       .chip {
-        display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 20px;
+        display: flex; align-items: center; gap: 11px; padding: 16px 13px; border-radius: 18px;
         background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
       }
-      .chip img, .chip .glyph { width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0; }
+      .chip img, .chip .glyph { width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0; }
       .glyph { display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
       .nw { background: #0F1626; border: 1px solid rgba(0,201,176,0.5); color: #00C9B0; font-family: ui-monospace, Consolas, monospace; }
       .sd { background: #E0FAF5; color: #0A1A3F; }
-      .name { font-size: 22px; font-weight: 800; }
-      .what { font-size: 15px; color: rgba(255,255,255,0.6); margin-top: 3px; font-weight: 500; }
+      .name { font-size: 21px; font-weight: 800; white-space: nowrap; }
+      .what { font-size: 13px; white-space: nowrap; color: rgba(255,255,255,0.6); margin-top: 3px; font-weight: 500; }
     </style>
   </head>
   <body>
@@ -61,13 +61,14 @@
       <div class="top"><span class="logo"></span>LunenLabs · 루넨랩스</div>
       <div class="body">
         <h1>작은 일상과 단단한 코드를<br /><span class="accent">만드는 스튜디오</span></h1>
-        <p class="sub">강아지 산책 · 아이 나들이 기록 앱, 그리고 AI 시대의 품질 도구</p>
+        <p class="sub">강아지 산책 · 아이 나들이 기록 앱, AI 시대의 품질 도구, 그리고 웹 게임</p>
       </div>
       <div class="row">
         <div class="chip"><img src="public/dangmasil/img/icon.png" alt="" /><div><div class="name">댕마실</div><div class="what">강아지 산책 기록</div></div></div>
         <div class="chip"><img src="public/poljjak/img/icon.png" alt="" /><div><div class="name">폴짝</div><div class="what">아이 나들이 기록</div></div></div>
         <div class="chip"><span class="glyph nw">nw</span><div><div class="name">nightward</div><div class="what">AI 변경 회귀 게이트</div></div></div>
-        <div class="chip"><span class="glyph sd">SD</span><div><div class="name">SDET Code</div><div class="what">테스트 자동화</div></div></div>
+        <div class="chip"><span class="glyph sd">SD</span><div><div class="name">SDET Code</div><div class="what">QA 훈련 플랫폼</div></div></div>
+        <div class="chip"><img src="public/games/taecho-icon.svg" alt="" /><div><div class="name">태초</div><div class="what">문명 웹 게임</div></div></div>
       </div>
     </div>
   </body>

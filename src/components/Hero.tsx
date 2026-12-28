@@ -4,7 +4,7 @@ const lineup = [
   { value: "댕마실", label: "강아지 산책 기록 · App Store 출시" },
   { value: "폴짝", label: "아이 나들이 기록 · App Store 출시" },
   { value: "nightward", label: "AI 변경 회귀 게이트 · 오픈소스" },
-  { value: "SDET Code", label: "테스트 자동화 · 운영 중" },
+  { value: "SDET Code", label: "QA 훈련 플랫폼 · 출시 준비 중" },
   { value: "태초", label: "문명 웹 게임 · 무료 공개" },
 ];
 

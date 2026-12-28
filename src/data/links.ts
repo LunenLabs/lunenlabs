@@ -13,11 +13,9 @@ export const POLJJAK_APP_STORE =
 export const POLJJAK_SITE = "https://poljjak.lunenlabs.com/";
 export const POLJJAK_EMAIL = "poljjak@lunenlabs.com";
 
-// Web games: they open in the browser, no install and no sign-up.
+// Web game: it opens in the browser, no install and no sign-up.
 export const TAECHO_SITE = "https://taecho.lunenlabs.com/";
 export const TAECHO_PLAY = "https://taecho.lunenlabs.com/play.html?go=1";
-export const SALMON_GAME = "https://junghyunryu.github.io/salmon-journey/";
-export const KINDERGARTEN_GAME = "https://junghyunryu.github.io/kindergarten-dropoff/";
 
 export const NIGHTWARD_PAGE = "/nightward";
 export const NIGHTWARD_GITHUB = "https://github.com/LunenLabs/nightward";

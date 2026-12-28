@@ -2,10 +2,8 @@ import { Link } from "react-router-dom";
 import {
   CONTACT_EMAIL,
   DANGMASIL_SITE,
-  KINDERGARTEN_GAME,
   NIGHTWARD_PAGE,
   POLJJAK_SITE,
-  SALMON_GAME,
   SDETCODE_SITE,
   TAECHO_SITE,
 } from "../data/links";
@@ -58,7 +56,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href={SDETCODE_SITE} {...ext} className={linkCls}>
-                  SDET Code (운영 중)
+                  SDET Code (출시 준비 중)
                 </a>
               </li>
             </ul>
@@ -68,17 +66,7 @@ export default function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <a href={TAECHO_SITE} {...ext} className={linkCls}>
-                  태초
-                </a>
-              </li>
-              <li>
-                <a href={SALMON_GAME} {...ext} className={linkCls}>
-                  연어의 여행
-                </a>
-              </li>
-              <li>
-                <a href={KINDERGARTEN_GAME} {...ext} className={linkCls}>
-                  유치원 등원
+                  태초 (무료 공개)
                 </a>
               </li>
             </ul>

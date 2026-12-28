@@ -2,23 +2,21 @@ import { Link } from "react-router-dom";
 import {
   DANGMASIL_APP_STORE,
   DANGMASIL_SITE,
-  KINDERGARTEN_GAME,
   NIGHTWARD_GITHUB,
   NIGHTWARD_GLAMA,
   NIGHTWARD_PAGE,
   NIGHTWARD_TDQS,
   POLJJAK_APP_STORE,
   POLJJAK_SITE,
-  SALMON_GAME,
   SDETCODE_SITE,
   TAECHO_PLAY,
   TAECHO_SITE,
 } from "../data/links";
 
-type ProductStatus = "운영 중" | "오픈소스 공개" | "무료 공개";
+type ProductStatus = "운영 중" | "오픈소스 공개" | "무료 공개" | "정식 출시 준비 중";
 
 /** Each card wears its product's own colors, so the home page reads like the products do. */
-type Theme = "dangmasil" | "poljjak" | "dev" | "plain" | "taecho" | "salmon" | "kindergarten";
+type Theme = "dangmasil" | "poljjak" | "dev" | "plain" | "taecho";
 
 type ProductLink = {
   label: string;
@@ -105,13 +103,13 @@ const quality: Product[] = [
   },
   {
     name: "SDET Code",
-    tag: "B2B 테스트 자동화",
-    desc: "SaaS 제품을 위한 테스트 자동화 컨설팅입니다. 테스트 전략부터 자동화 구축, 유지보수까지 맡아 배포할 때마다 핵심 동작이 그대로인지 확인합니다.",
-    status: "운영 중",
+    tag: "QA 엔지니어를 위한 실전 훈련 플랫폼 · 웹",
+    desc: "AI가 쓴 코드에서 버그를 찾아내고, 직접 짠 테스트가 버그를 얼마나 잡아내는지 점수로 확인하는 플랫폼입니다. 지금은 서비스를 멈추고 정식 출시를 준비하고 있습니다.",
+    status: "정식 출시 준비 중",
     theme: "plain",
     bullets: [
-      "테스트 전략 수립 · 자동화 구축 · 유지보수",
-      "글로벌 SaaS 클라이언트 대상",
+      "AI Verifier: AI가 만든 코드를 검토해 틀린 곳 찾기",
+      "뮤테이션 테스트: 일부러 버그를 심은 코드로 pytest 테스트 채점",
       "여기서 쌓은 회귀 검증 노하우가 nightward로",
     ],
     links: [{ label: "sdetcode.com 방문", href: SDETCODE_SITE, primary: true }],
@@ -142,32 +140,6 @@ const games: Product[] = [
       { label: "소개 페이지", href: TAECHO_SITE },
     ],
   },
-  {
-    name: "연어의 여행",
-    tag: "연어의 한살이를 따라가는 미니 게임 · 웹",
-    desc: "강에서 태어난 연어가 바다에서 자라 다시 태어난 강으로 돌아옵니다. 포식자를 피하고 알을 지키면 다음 세대로 이어집니다.",
-    status: "무료 공개",
-    theme: "salmon",
-    icon: "/games/salmon-icon.svg",
-    bullets: [
-      "강 하류 → 넓은 바다 → 강 상류로 이어지는 세 무대",
-      "휴대폰은 스와이프, 컴퓨터는 방향키로 조작",
-    ],
-    links: [{ label: "게임 하기", href: SALMON_GAME, primary: true }],
-  },
-  {
-    name: "유치원 등원",
-    tag: "부모의 마음을 고르는 선택 게임 · 웹",
-    desc: "집 식탁부터 유치원 정문까지, 짧은 등원길에 벌어지는 아홉 가지 변수 앞에서 무언가를 고르고 무언가를 내려놓습니다. 정답은 없습니다.",
-    status: "무료 공개",
-    theme: "kindergarten",
-    icon: "/games/kindergarten-icon.svg",
-    bullets: [
-      "아이 기분 · 시간 여유 · 안심, 세 가지 사이의 균형",
-      "플레이가 끝나면 '오늘의 부모 유형'을 보여 줌",
-    ],
-    links: [{ label: "게임 하기", href: KINDERGARTEN_GAME, primary: true }],
-  },
 ];
 
 const groups: {
@@ -195,7 +167,7 @@ const groups: {
     id: "track-games",
     eyebrow: "Track 03 · 웹 게임",
     title: "브라우저에서 바로 하는 게임을 만듭니다",
-    desc: "문명을 일으키는 시뮬레이션부터 짧게 즐기는 미니 게임까지, 설치나 회원가입 없이 링크만 열면 무료로 할 수 있습니다.",
+    desc: "설치나 회원가입 없이 링크만 열면 무료로 할 수 있습니다.",
     products: games,
   },
 ];
@@ -253,7 +225,7 @@ const themeStyle: Record<
     primary: "bg-navy text-white hover:bg-navy-soft",
     secondary: "text-navy border-line hover:bg-white",
   },
-  // Colors below come from each game's own page.
+  // Colors come from the game's own page.
   taecho: {
     card: "bg-[#2A1D12] border-[#D9A05B]/40",
     title: "text-[#F3E4C9]",
@@ -263,26 +235,6 @@ const themeStyle: Record<
     badge: "bg-[#E3B24A]/15 text-[#E3B24A]",
     primary: "bg-[#C8371E] text-white hover:bg-[#DB4A30]",
     secondary: "text-[#F3E4C9] border-[#F3E4C9]/35 hover:bg-white/10",
-  },
-  salmon: {
-    card: "bg-[linear-gradient(160deg,#0A4A6B_0%,#0D6694_55%,#0A3D62_100%)] border-[#0D6694]/40",
-    title: "text-white",
-    tag: "text-[#FFB27A]",
-    body: "text-white/85",
-    dot: "bg-[#FFB27A]",
-    badge: "bg-white/15 text-white",
-    primary: "bg-white text-[#0A3D62] hover:bg-[#E3F2FA]",
-    secondary: "text-white border-white/40 hover:bg-white/10",
-  },
-  kindergarten: {
-    card: "bg-[linear-gradient(180deg,#FFE9C2_0%,#FFD2A6_100%)] border-[#F0C79A]/60",
-    title: "text-[#4A3B2E]",
-    tag: "text-[#7A5F47]",
-    body: "text-[#5C4A3A]",
-    dot: "bg-[#B3480F]",
-    badge: "bg-[#4A3B2E] text-[#FFE9C2]",
-    primary: "bg-[#B3480F] text-white hover:bg-[#963B0B]",
-    secondary: "text-[#4A3B2E] border-[#4A3B2E]/40 hover:bg-white/50",
   },
 };
 
@@ -411,8 +363,7 @@ export default function ProductLineup() {
             소프트웨어가 조용히 망가지지 않도록 지키는{" "}
             <strong className="text-navy">품질 엔지니어링</strong>(nightward · SDET
             Code), 그리고 브라우저에서 바로 즐기는{" "}
-            <strong className="text-navy">웹 게임</strong>(태초 · 연어의 여행 · 유치원
-            등원)을 만듭니다.
+            <strong className="text-navy">웹 게임</strong>(태초)을 만듭니다.
           </p>
         </div>
 
