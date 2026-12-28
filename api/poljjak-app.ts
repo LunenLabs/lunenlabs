@@ -28,7 +28,7 @@ export function campaign(c: string | null): string {
 }
 
 export function appStoreLink(ct: string): string {
-  return `https://apps.apple.com/app/apple-store/id${APP_ID}?pt=${PROVIDER_TOKEN}&ct=${ct}&mt=8`;
+  return `https://apps.apple.com/kr/app/id${APP_ID}?pt=${PROVIDER_TOKEN}&ct=${ct}&mt=8`;
 }
 
 // iPadOS asks for desktop sites with a Mac User-Agent; a Mac opens the App Store page too.
