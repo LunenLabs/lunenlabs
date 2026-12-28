@@ -10,6 +10,7 @@ export const config = {
     "/robots.txt",
     "/:project(dangmasil|poljjak|nightward|taecho|sdetcode|autopayment)",
     "/:project(dangmasil|poljjak|nightward|taecho|sdetcode|autopayment)/:slug([a-z0-9-]+)",
+    "/type/:type([a-z0-9-]+)",
   ],
   runtime: "nodejs",
 };
