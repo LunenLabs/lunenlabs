@@ -151,6 +151,26 @@ const list = (posts, level) =>
     )
     .join("")}</ul>`;
 
+// Post cards. On the home page each one also carries its project's name and color.
+const cards = (posts, level, label) =>
+  `<ul class="cards">${posts
+    .map((t) => {
+      const p = projects.find((x) => t.path.startsWith(`${x.id}/`));
+      const tag = label ? `<a class="tag" href="${url(p.id)}">${icon(p)}${esc(p.name)}</a>` : "";
+      return `<li ${paint(p)}>${tag}<h${level}><a href="${url(t.path)}">${esc(t.title)}</a></h${level}><p>${esc(t.summary)}</p><time datetime="${t.date}">${dateKo(t.date)}</time></li>`;
+    })
+    .join("")}</ul>`;
+
+// Newest first. Projects take turns within a day, so one project does not fill the first screen.
+const byDayInTurns = (groups) =>
+  groups
+    .flatMap((posts) => {
+      const seen = {};
+      return posts.map((t) => ({ t, turn: (seen[t.date] = (seen[t.date] ?? 0) + 1) }));
+    })
+    .sort((a, b) => b.t.date.localeCompare(a.t.date) || a.turn - b.turn)
+    .map((x) => x.t);
+
 for (const p of projects) {
   const dir = join(HERE, "posts", p.id);
   const files = existsSync(dir) ? (await readdir(dir)).filter((f) => f.endsWith(".md")) : [];
@@ -187,11 +207,7 @@ await write(
     path: "",
     body: `<div class="wrap intro"><h1>제품을 만든 방법을<br>프로젝트별로 적습니다</h1>
 <p>실제 코드에서 가져온 예제와 만들다가 막혔던 곳을 함께 적습니다.</p></div>
-<div class="wrap shelf">${live
-      .map(
-        (p) => `<section ${paint(p)}><a class="plate" href="${url(p.id)}">${icon(p)}<h2>${esc(p.name)}</h2><p>${esc(p.what)}</p></a>${list(p.posts, 3)}</section>`,
-      )
-      .join("")}</div>`,
+<div class="wrap">${cards(byDayInTurns(live.map((p) => p.posts)), 2, true)}</div>`,
   }),
 );
 
@@ -205,7 +221,7 @@ for (const p of live) {
       path: p.id,
       project: p.id,
       body: `<div class="band" ${paint(p)}><div class="wrap">${icon(p)}<h1>${esc(p.name)}</h1><p>${esc(p.what)}</p>${go}</div></div>
-<div class="wrap narrow">${list(p.posts, 2)}</div>`,
+<div class="wrap shelf">${cards(p.posts, 2)}</div>`,
     }),
   );
   for (const t of p.posts) {
