@@ -24,7 +24,7 @@
     "id": "nightward",
     "name": "nightward",
     "what": "AI가 바꾼 동작을 사람이 승인하게 하는 오픈소스 회귀 게이트",
-    "topics": "MCP 서버 만들기, PyPI에 올리기",
+    "topics": "AI가 바꾼 동작 잡기, 흔들리는 테스트 다루기, MCP 서버 만들기, PyPI에 올리기",
     "color": "#0F1626",
     "link": "https://www.lunenlabs.com/nightward",
     "linkLabel": "nightward 소개 보기"
