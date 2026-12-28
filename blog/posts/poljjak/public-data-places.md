@@ -3,6 +3,7 @@ title: 공공데이터로 아이와 갈 곳 목록 만들기
 summary: 한국관광공사, KOPIS, 행정안전부의 공공데이터를 모아 앱에 넣는 과정입니다. 하루 호출 한도, 틀린 좌표, 끊긴 내려받기를 다루는 방법을 설명합니다.
 date: 2026-12-28
 type: app
+tags: public-data, typescript
 order: 2
 image: /poljjak/img/og.png
 ---

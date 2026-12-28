@@ -3,6 +3,7 @@ title: 파이썬으로 MCP 서버 만들기
 summary: AI 에이전트가 도구를 쓰게 하는 MCP 서버를 만드는 법과, 에이전트에게 주지 말아야 할 권한을 정한 기준을 설명합니다.
 date: 2026-12-28
 type: ai
+tags: mcp, ai-agent, python
 order: 1
 ---
 MCP(Model Context Protocol)는 AI 에이전트가 바깥 도구를 쓰는 표준 방식입니다. MCP 서버를 하나 만들면 Claude Code처럼 MCP를 지원하는 여러 프로그램에서 같은 도구를 쓸 수 있습니다.

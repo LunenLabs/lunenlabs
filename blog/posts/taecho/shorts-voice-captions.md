@@ -3,6 +3,7 @@ title: 게임으로 음성과 자막이 있는 유튜브 쇼츠 만들기
 summary: 웹 게임을 한 장면씩 녹화하고, 자막과 같은 문장을 AI 음성으로 읽고, 소리 크기를 맞춰 쇼츠로 완성하는 과정입니다.
 date: 2026-12-28
 type: game, ai
+tags: tts, ffmpeg
 order: 2
 image: /games/taecho.jpg
 ---

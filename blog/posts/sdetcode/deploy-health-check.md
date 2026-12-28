@@ -3,6 +3,7 @@ title: 상태 확인은 초록인데 서비스가 멈춘 날
 summary: 배포 뒤 health 주소는 정상인데 데이터가 나오지 않던 장애를 두 번 겪고 만든, 네트워크 점검과 바깥에서 하는 확인 절차를 소개합니다.
 date: 2026-12-28
 type: server
+tags: docker, incident
 order: 5
 ---
 SDET Code는 서버 한 대에서 Docker Compose로 웹 화면, API, 데이터베이스, 작업 큐를 함께 실행합니다. 이 구성으로 배포하던 중 같은 장애를 두 번 겪었습니다. 원인과 그 뒤에 만든 확인 절차를 적습니다.

@@ -3,6 +3,7 @@ title: 게임 규칙을 바꿔도 예전 공유 링크를 그대로 지키기
 summary: 결과가 아니라 시작 조건과 결정을 담은 링크는 규칙을 고치는 순간 다른 결과가 됩니다. 규칙 번호로 예전 게임을 지키는 방법입니다.
 date: 2026-12-28
 type: game
+tags: compatibility, typescript
 order: 3
 image: /games/taecho.jpg
 ---

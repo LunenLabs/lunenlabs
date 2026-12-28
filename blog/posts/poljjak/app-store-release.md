@@ -3,6 +3,7 @@ title: Expo 앱을 App Store에 출시하기까지
 summary: EAS로 빌드하고 심사에 내는 순서와, 권한 문구·백그라운드 모드·업데이트 설정에서 미리 확인할 것을 정리했습니다.
 date: 2026-12-28
 type: app
+tags: app-store, expo
 order: 1
 image: /poljjak/img/og.png
 ---

@@ -3,6 +3,7 @@ title: AI가 족장이 되어 결정하는 게임 만들기
 summary: 언어 모델에게 게임 속 결정을 맡길 때, 규칙을 깨지 못하게 하고 비용을 정해 두고 AI 없이도 돌아가게 만드는 방법입니다.
 date: 2026-12-28
 type: game, ai
+tags: llm, typescript
 order: 1
 image: /games/taecho.jpg
 ---

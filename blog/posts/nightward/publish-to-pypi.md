@@ -3,6 +3,7 @@ title: 토큰 없이 PyPI에 패키지 올리기
 summary: pyproject.toml을 쓰는 법부터 GitHub Actions와 Trusted Publishing으로 비밀 토큰 없이 배포하는 방법까지 정리했습니다.
 date: 2026-12-28
 type: server
+tags: pypi, github-actions, secrets, python
 order: 2
 ---
 PyPI에 올리면 누구나 `pip install 이름`으로 설치할 수 있습니다. 대신 **한 번 올린 버전 번호는 다시 쓸 수 없습니다.** 잘못 올리면 번호를 올려 새로 내야 합니다. 그래서 nightward의 배포는 자동으로 시작되지 않고, 사람이 두 번 확인해야 끝나게 만들었습니다.

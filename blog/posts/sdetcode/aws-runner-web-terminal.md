@@ -3,6 +3,7 @@ title: AWS 서버의 터미널을 브라우저 화면에 연결하기
 summary: 사용자 코드를 실행할 서버를 따로 두고, 그 안의 컨테이너를 WebSocket과 xterm.js로 웹 화면에 잇는 구조를 설명합니다.
 date: 2026-12-28
 type: server
+tags: aws, docker, websocket, nginx
 order: 1
 ---
 SDET Code는 QA 엔지니어가 테스트 코드를 직접 써 보며 훈련하는 플랫폼입니다. 데이터베이스까지 다루는 실습을 하려면 사용자마다 실행 환경이 필요하고, 그 환경을 웹 화면에서 조작할 수 있어야 합니다. 정식 출시를 준비하며 만들고 있는 이 구조를 소개합니다.
