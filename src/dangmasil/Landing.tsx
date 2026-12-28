@@ -4,7 +4,7 @@ import Footer from "./Footer";
 const GRADIENT = "radial-gradient(120% 70% at 20% 0%, #FFC27A 0%, #FF9A3D 38%, #F07A1A 70%, #E8650F 100%)";
 const GLASS = "bg-white/65 backdrop-blur-xl border border-white/70";
 // App Store campaign link (ct=landing) — counted by source in App Store Connect.
-const APP_STORE_URL = "https://apps.apple.com/app/apple-store/id6828776578?pt=129701862&ct=landing&mt=8";
+const APP_STORE_URL = "https://apps.apple.com/kr/app/id6828776578?pt=129701862&ct=landing&mt=8";
 
 const FEATURES = [
   { icon: "🐶", title: "여러 아이 함께", body: "아이마다 사진과 주간 목표를 따로. 함께 나간 아이들 모두에게 기록돼요." },
