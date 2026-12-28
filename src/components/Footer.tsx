@@ -2,9 +2,12 @@ import { Link } from "react-router-dom";
 import {
   CONTACT_EMAIL,
   DANGMASIL_SITE,
+  KINDERGARTEN_GAME,
   NIGHTWARD_PAGE,
   POLJJAK_SITE,
+  SALMON_GAME,
   SDETCODE_SITE,
+  TAECHO_SITE,
 } from "../data/links";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -47,7 +50,7 @@ export default function Footer() {
             <div className="text-white/40 text-[11px] uppercase tracking-wider mb-2">
               품질 엔지니어링
             </div>
-            <ul className="space-y-2 text-sm">
+            <ul className="space-y-2 text-sm mb-4">
               <li>
                 <Link to={NIGHTWARD_PAGE} className={linkCls}>
                   nightward (오픈소스)
@@ -56,6 +59,26 @@ export default function Footer() {
               <li>
                 <a href={SDETCODE_SITE} {...ext} className={linkCls}>
                   SDET Code (운영 중)
+                </a>
+              </li>
+            </ul>
+            <div className="text-white/40 text-[11px] uppercase tracking-wider mb-2">
+              웹 게임
+            </div>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <a href={TAECHO_SITE} {...ext} className={linkCls}>
+                  태초
+                </a>
+              </li>
+              <li>
+                <a href={SALMON_GAME} {...ext} className={linkCls}>
+                  연어의 여행
+                </a>
+              </li>
+              <li>
+                <a href={KINDERGARTEN_GAME} {...ext} className={linkCls}>
+                  유치원 등원
                 </a>
               </li>
             </ul>

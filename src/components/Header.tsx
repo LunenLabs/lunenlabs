@@ -42,6 +42,7 @@ export default function Header() {
             { id: "about", label: "회사 소개" },
             { id: "track-apps", label: "앱" },
             { id: "track-quality", label: "개발 도구" },
+            { id: "track-games", label: "게임" },
             { id: "faq", label: "FAQ" },
           ].map((it) => (
             <button
