@@ -24,6 +24,9 @@ export const NIGHTWARD_GITHUB = "https://github.com/LunenLabs/nightward";
 // Glama listing and its score: one source, shared with the nightward page.
 export { GLAMA as NIGHTWARD_GLAMA, TDQS as NIGHTWARD_TDQS } from "../components/tw/meta";
 
+// How each product was built, by project. Source: blog/ in this repository.
+export const BLOG_SITE = "https://blog.lunenlabs.com/";
+
 export const SDETCODE_SITE = "https://sdetcode.com";
 
 export const CONTACT_EMAIL = "jhryu115@gmail.com";

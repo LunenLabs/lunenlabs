@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import {
+  BLOG_SITE,
   CONTACT_EMAIL,
   DANGMASIL_SITE,
   NIGHTWARD_PAGE,
@@ -78,6 +79,11 @@ export default function Footer() {
               <li>
                 <a href="/#about" className={linkCls}>
                   회사 소개
+                </a>
+              </li>
+              <li>
+                <a href={BLOG_SITE} className={linkCls}>
+                  블로그
                 </a>
               </li>
               <li>

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "dangmasil",
+    "name": "댕마실",
+    "what": "강아지 산책 기록 iPhone 앱",
+    "topics": "Expo로 iPhone 앱 만들기, 백그라운드 위치 기록",
+    "color": "#C2540A",
+    "icon": "/dangmasil/img/icon.png",
+    "link": "https://dangmasil.lunenlabs.com/",
+    "linkLabel": "댕마실 소개 보기"
+  },
+  {
+    "id": "poljjak",
+    "name": "폴짝",
+    "what": "아이랑 갈 곳을 찾고 나들이를 기록하는 iPhone 앱",
+    "topics": "App Store 빌드·심사·출시",
+    "color": "#FFE45C",
+    "ink": "#2A2410",
+    "icon": "/poljjak/img/icon.png",
+    "link": "https://poljjak.lunenlabs.com/",
+    "linkLabel": "폴짝 소개 보기"
+  },
+  {
+    "id": "nightward",
+    "name": "nightward",
+    "what": "AI가 바꾼 동작을 사람이 승인하게 하는 오픈소스 회귀 게이트",
+    "topics": "MCP 서버 만들기, PyPI에 올리기",
+    "color": "#0F1626",
+    "link": "https://www.lunenlabs.com/nightward",
+    "linkLabel": "nightward 소개 보기"
+  },
+  {
+    "id": "taecho",
+    "name": "태초",
+    "what": "부족장이 되어 부족을 키우는 문명 웹 게임",
+    "topics": "AI를 넣은 게임 만들기, 음성과 자막이 있는 쇼츠 만들기",
+    "color": "#8E2B17",
+    "icon": "/games/taecho-icon.svg",
+    "link": "https://taecho.lunenlabs.com/",
+    "linkLabel": "태초 해 보기"
+  },
+  {
+    "id": "sdetcode",
+    "name": "SDET Code",
+    "what": "QA 엔지니어를 위한 실전 훈련 플랫폼 (정식 출시 준비 중)",
+    "topics": "AWS 서버 구성, 서버의 터미널을 브라우저에 연결하기",
+    "color": "#1D4ED8",
+    "link": "https://sdetcode.com",
+    "linkLabel": "sdetcode.com 가기"
+  },
+  {
+    "id": "autopayment",
+    "name": "autopayment",
+    "what": "증권사 Open API를 조회 전용으로 연결한 개인용 MCP 서버",
+    "topics": "금융 API 인증, 환경변수와 비밀값 다루기",
+    "color": "#00695C"
+  }
+]

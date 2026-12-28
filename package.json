@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "build": "tsc -b && vite build && node blog/build.mjs",
+    "preview": "vite preview",
+    "blog": "node blog/build.mjs && vite preview --open /blog/"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -20,6 +21,8 @@
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.0",
+    "marked": "^18.4.4",
+    "shiki": "^4.8.2",
     "tailwindcss": "^4.2.1",
     "typescript": "~5.9.3",
     "vite": "^8.0.0"

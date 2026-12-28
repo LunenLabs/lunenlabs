@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { BLOG_SITE } from "../data/links";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -54,6 +55,14 @@ export default function Header() {
               {it.label}
             </button>
           ))}
+          <a
+            href={BLOG_SITE}
+            className={`transition-colors ${
+              scrolled ? "text-mist hover:text-navy" : "text-white/85 hover:text-white"
+            }`}
+          >
+            블로그
+          </a>
         </nav>
         <button
           onClick={() => scrollTo("products")}
