@@ -7,15 +7,19 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Marked } from "marked";
 import { createHighlighter } from "shiki";
+import { checkLinks, checkText } from "./checks.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
 const OUT = join(ROOT, "dist", "blog");
 const SITE = "https://blog.lunenlabs.com";
 const BASE = process.env.VERCEL_ENV === "production" ? "" : "/blog";
+// Vercel Web Analytics counts visits without cookies. Only the live site is counted.
+const STATS = process.env.VERCEL_ENV === "production" ? '<script defer src="/_vercel/insights/script.js"></script>\n' : "";
 const THEME = "github-dark-default";
 const LANGS = ["python", "typescript", "javascript", "tsx", "json", "yaml", "toml", "bash", "ini", "nginx", "text"];
 
+const problems = [];
 const projects = JSON.parse(await readFile(join(HERE, "projects.json"), "utf8"));
 
 const esc = (s) =>
@@ -25,17 +29,6 @@ const dateKo = (d) => {
   const [y, m, day] = d.split("-").map(Number);
   return `${y}년 ${m}월 ${day}일`;
 };
-
-// Posts are written from private repositories. These never belong in public text.
-const PRIVATE = [
-  [/\bi-0[0-9a-f]{16}\b/, "EC2 instance id"],
-  [/\b(?:10|192\.168|172\.(?:1[6-9]|2\d|3[01]))(?:\.\d{1,3}){2,3}\b/, "private IP address"],
-  [/\b(?:AKIA|ASIA)[A-Z0-9]{16}\b/, "AWS access key"],
-  [/\b(?:sk-ant-|ghp_|github_pat_|pypi-|xox[bp]-)[A-Za-z0-9_-]{8,}/, "API token"],
-  [/-----BEGIN [A-Z ]*PRIVATE KEY-----/, "private key"],
-  [/[A-Za-z]:\\Users\\|\/home\/(?:ubuntu|ssm-user)\b/, "home folder path"],
-  [/[\w.+-]+@(?:gmail|naver)\.com/, "personal email"],
-];
 
 function parsePost(raw, file) {
   const m = raw.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -48,8 +41,7 @@ function parsePost(raw, file) {
   );
   for (const k of ["title", "summary", "date"]) if (!meta[k]) throw new Error(`${file}: "${k}" is missing`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(meta.date)) throw new Error(`${file}: date must be YYYY-MM-DD`);
-  for (const [re, what] of PRIVATE) if (re.test(raw)) throw new Error(`${file}: contains a ${what}`);
-  if (raw.includes("\ufffd")) throw new Error(`${file}: contains a broken character`);
+  problems.push(...checkText(raw).map((x) => `${file}: ${x}`));
   return { ...meta, body: m[2] };
 }
 
@@ -123,7 +115,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
 <link rel="stylesheet" href="/assets/blog/blog.css">
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>` : ""}
-</head>
+${STATS}</head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="top"><div class="wrap">
@@ -135,6 +127,7 @@ ${body}
 </main>
 <footer class="foot"><div class="wrap">
 <p>개인 프로젝트를 만들면서 배운 것을 적는 곳입니다.</p>
+<p>어떤 글이 읽히는지 알기 위해 Vercel Web Analytics로 방문 수를 셉니다. 쿠키는 쓰지 않습니다.</p>
 <p><a href="https://www.lunenlabs.com/">루넨랩스 홈</a><a href="${url("rss.xml")}">RSS</a></p>
 </div></footer>
 </body>
@@ -185,6 +178,12 @@ for (const p of projects) {
 }
 for (const d of await readdir(join(HERE, "posts")))
   if (!projects.some((p) => p.id === d)) throw new Error(`blog/posts/${d}: not in projects.json`);
+
+// Every link and picture has to exist: a page of this blog, or a file under public/.
+const pages = new Set(["/", ...projects.flatMap((p) => (p.posts.length ? [`/${p.id}`, ...p.posts.map((t) => `/${t.path}`)] : []))]);
+const exists = (path) => pages.has(path) || (/\.\w+$/.test(path) && existsSync(join(ROOT, "public", path)));
+for (const t of projects.flatMap((p) => p.posts)) problems.push(...checkLinks(t.body, t.image, exists).map((x) => `${t.file}: ${x}`));
+if (problems.length) throw new Error(`blog: fix these before publishing\n${problems.join("\n")}`);
 
 // The matcher in middleware.ts has to be a literal, so check here that it knows every project.
 const middleware = await readFile(join(ROOT, "middleware.ts"), "utf8");
