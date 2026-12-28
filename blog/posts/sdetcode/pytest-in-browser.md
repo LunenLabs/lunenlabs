@@ -105,7 +105,7 @@ worker.onmessage = ({ data }) => {
 
 ### 시간이 지나면 Worker를 끝내기
 
-SDET Code에서 기본으로 쓰는 방법입니다. 6초 안에 답이 없으면 Worker를 끝내고 새로 만듭니다.
+가장 확실한 방법입니다. 6초 안에 답이 없으면 Worker를 끝내고 새로 만듭니다.
 
 ```typescript
 const timer = setTimeout(() => {
@@ -139,7 +139,9 @@ Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: credentialless
 ```
 
-`require-corp` 대신 `credentialless`를 쓰면 CDN에서 받는 파일에 따로 허락 헤더가 없어도 됩니다. 다만 지원하지 않는 브라우저가 있고, 사용자의 코드가 `KeyboardInterrupt`를 잡아 버릴 수도 있습니다. 그래서 이 방법을 쓰더라도 시간 제한은 함께 둡니다.
+`require-corp` 대신 `credentialless`를 쓰면 CDN에서 받는 파일에 따로 허락 헤더가 없어도 됩니다. 다만 지원하지 않는 브라우저가 있고, 사용자의 코드가 `KeyboardInterrupt`를 잡아 버릴 수도 있습니다. 그래서 SDET Code는 두 방법을 함께 씁니다. 6초가 지나면 먼저 신호를 보내고, 2초 안에 멈추지 않으면 Worker를 끝냅니다.
+
+> pytest는 `KeyboardInterrupt`를 스스로 처리하고 끝납니다. 실패한 테스트 수만 세면 0개라서 통과한 것처럼 보일 수 있습니다. `pytest_keyboard_interrupt` 훅으로 멈췄다는 사실을 따로 적어 두어야 합니다.
 
 ## 브라우저가 낸 점수는 믿지 않기
 
@@ -150,5 +152,5 @@ Cross-Origin-Embedder-Policy: credentialless
 1. 함수 단위의 pytest는 Pyodide로 브라우저에서 충분히 실행할 수 있습니다.
 2. Web Worker에서 돌리고, 요청 번호로 답을 구분합니다.
 3. 실행하기 전에 `sys.modules`에서 이전 코드를 지웁니다.
-4. 무한 반복에 대비해 시간 제한과 Worker 재시작을 꼭 둡니다.
+4. 무한 반복은 중단 신호로 멈추고, 듣지 않을 때를 위해 Worker 재시작을 꼭 둡니다.
 5. 중요한 점수는 서버에서 다시 확인합니다.
