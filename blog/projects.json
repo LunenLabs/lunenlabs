@@ -13,7 +13,7 @@
     "id": "poljjak",
     "name": "폴짝",
     "what": "아이랑 갈 곳을 찾고 나들이를 기록하는 iPhone 앱",
-    "topics": "App Store 빌드·심사·출시",
+    "topics": "App Store 출시하기, 공공데이터로 장소 목록 만들기",
     "color": "#FFE45C",
     "ink": "#2A2410",
     "icon": "/poljjak/img/icon.png",
@@ -43,7 +43,7 @@
     "id": "sdetcode",
     "name": "SDET Code",
     "what": "QA 엔지니어를 위한 실전 훈련 플랫폼 (정식 출시 준비 중)",
-    "topics": "AWS 서버 구성, 서버의 터미널을 브라우저에 연결하기",
+    "topics": "테스트 채점, 브라우저에서 pytest 실행, AWS 서버와 터미널 연결",
     "color": "#1D4ED8",
     "link": "https://sdetcode.com",
     "linkLabel": "sdetcode.com 가기"

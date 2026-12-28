@@ -57,19 +57,27 @@ export default function Header() {
           ))}
           <a
             href={BLOG_SITE}
-            className={`transition-colors ${
-              scrolled ? "text-mist hover:text-navy" : "text-white/85 hover:text-white"
-            }`}
+            className="px-4 py-1.5 rounded-full bg-aqua text-navy-deep font-semibold hover:bg-aqua-light transition-colors"
           >
             블로그
           </a>
         </nav>
-        <button
-          onClick={() => scrollTo("products")}
-          className="md:hidden px-3.5 py-1.5 rounded-full bg-aqua text-navy-deep font-semibold text-xs"
-        >
-          제품 보기
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <a
+            href={BLOG_SITE}
+            className={`px-3.5 py-1.5 rounded-full border font-semibold text-xs ${
+              scrolled ? "border-navy/30 text-navy" : "border-white/40 text-white"
+            }`}
+          >
+            블로그
+          </a>
+          <button
+            onClick={() => scrollTo("products")}
+            className="px-3.5 py-1.5 rounded-full bg-aqua text-navy-deep font-semibold text-xs"
+          >
+            제품 보기
+          </button>
+        </div>
       </div>
     </header>
   );
