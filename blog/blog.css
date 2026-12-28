@@ -98,6 +98,14 @@ a { color: inherit; }
 .table th, .table td { text-align: left; vertical-align: top; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); }
 .table th { color: var(--navy); border-bottom: 2px solid var(--navy); }
 
+.ask { padding-top: 72px; }
+.ask > * { max-width: 720px; }
+.ask h2 { font-size: 22px; }
+.ask p { margin-top: 10px; }
+.ask a { color: #00695c; text-underline-offset: 3px; }
+.giscus { margin-top: 24px; }
+.giscus-frame { width: 100%; border: 0; }
+
 .more { padding-top: 72px; padding-bottom: 96px; }
 .more > * { max-width: 720px; }
 .more h2 { font-size: 22px; margin-bottom: 20px; }

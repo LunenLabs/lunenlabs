@@ -16,6 +16,11 @@ const SITE = "https://blog.lunenlabs.com";
 const BASE = process.env.VERCEL_ENV === "production" ? "" : "/blog";
 // Vercel Web Analytics counts visits without cookies. Only the live site is counted.
 const STATS = process.env.VERCEL_ENV === "production" ? '<script defer src="/_vercel/insights/script.js"></script>\n' : "";
+// The site's one contact address, also the way to ask for readers without a GitHub account.
+const CONTACT_EMAIL = (await readFile(join(ROOT, "src/data/links.ts"), "utf8")).match(/CONTACT_EMAIL = "([^"]+)"/)?.[1];
+if (!CONTACT_EMAIL) throw new Error("src/data/links.ts: CONTACT_EMAIL is missing");
+// Comments are GitHub Discussions of this repository, shown by giscus. Without a categoryId only the mail link is shown.
+const COMMENTS = { repo: "LunenLabs/lunenlabs", repoId: "R_kgDOS0gthA", category: "Announcements", categoryId: "" };
 const THEME = "github-dark-default";
 const LANGS = ["python", "typescript", "javascript", "tsx", "json", "yaml", "toml", "bash", "ini", "nginx", "text"];
 
@@ -154,6 +159,20 @@ const cards = (posts, level, label) =>
     })
     .join("")}</ul>`;
 
+// The place to ask about a post. The discussion is found by the post's path, so retitling a post keeps its comments.
+function comments(post) {
+  const mail = `<a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`[블로그] ${post.title}`)}">메일로 물어보세요</a>`;
+  const { repo, repoId, category, categoryId } = COMMENTS;
+  const text = categoryId
+    ? `모르는 부분이나 틀린 부분을 댓글로 남겨 주세요. 댓글은 GitHub 계정으로 쓰며 GitHub에 공개로 저장됩니다. 계정이 없으면 ${mail}.`
+    : `모르는 부분이나 틀린 부분이 있으면 ${mail}.`;
+  const widget = categoryId
+    ? `
+<script src="https://giscus.app/client.js" data-repo="${repo}" data-repo-id="${repoId}" data-category="${category}" data-category-id="${categoryId}" data-mapping="specific" data-term="${post.path}" data-strict="1" data-reactions-enabled="0" data-emit-metadata="0" data-input-position="top" data-theme="light" data-lang="ko" data-loading="lazy" crossorigin="anonymous" async></script>`
+    : "";
+  return `<section class="wrap ask" aria-labelledby="ask"><h2 id="ask">궁금한 점이 있나요?</h2><p>${text}</p>${widget}</section>`;
+}
+
 // Newest first. Projects take turns within a day, so one project does not fill the first screen.
 const byDayInTurns = (groups) =>
   groups
@@ -243,6 +262,7 @@ for (const p of live) {
 <div class="prose">
 ${html}
 </div></div></article>
+${comments(t)}
 <aside class="wrap more">${others.length ? `<h2>${esc(p.name)}의 다른 글</h2>${list(others, 3)}` : ""}${go}</aside>`,
       }),
     );

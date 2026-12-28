@@ -24,6 +24,10 @@ order: 1
 
 `projects.json`에 넣고, `middleware.ts`의 주소 두 줄에도 같은 순서로 이름을 넣습니다. 빠뜨리면 빌드가 멈추고 알려 줍니다.
 
+## 댓글
+
+글 끝의 댓글은 [giscus](https://github.com/giscus/giscus)가 이 저장소의 GitHub Discussions를 보여 주는 것입니다. 글 주소(`프로젝트/글`)로 토론을 찾으므로 제목을 바꿔도 댓글이 남지만, 파일 이름을 바꾸면 끊깁니다. 숨기기, 삭제, 차단은 저장소의 Discussions에서 합니다. 설정은 `build.mjs`의 `COMMENTS`에 있고, `categoryId`가 비어 있으면 메일 링크만 나옵니다.
+
 ## 공개 전 검사
 
 글의 근거는 비공개 저장소의 코드입니다. `checks.mjs`가 아래 내용을 찾으면 빌드가 멈추고, 어느 글의 몇 번째 줄인지 알려 줍니다. 빌드가 멈추면 배포되지 않습니다.
