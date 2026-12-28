@@ -29,11 +29,13 @@ a { color: inherit; }
 .intro h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.18; font-weight: 800; }
 .intro p { margin-top: 20px; color: var(--soft); font-size: 18px; }
 
-.shelf { display: grid; gap: 40px; padding-bottom: 96px; }
-.shelf section { display: grid; grid-template-columns: 300px 1fr; gap: 40px; }
-.plate { display: flex; flex-direction: column; align-items: flex-start; min-height: 190px; padding: 24px; background: var(--c); color: var(--on); text-decoration: none; border-radius: 6px; }
-.plate h2 { margin-top: auto; padding-top: 20px; color: inherit; font-size: 27px; line-height: 1.25; }
-.plate p { margin-top: 6px; font-size: 15px; line-height: 1.55; }
+.shelf { display: grid; gap: 56px; padding-bottom: 96px; }
+.shelf section { display: grid; grid-template-columns: 300px 1fr; align-items: start; gap: 40px; }
+/* As tall as its own words, and it follows along while the posts beside it scroll. */
+.plate { position: sticky; top: 24px; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; padding: 18px 20px 20px; background: var(--c); color: var(--on); text-decoration: none; border-radius: 6px; }
+.plate h2 { grid-column: 2; color: inherit; font-size: 27px; line-height: 1.25; }
+.plate h2:first-child { grid-column: 1 / -1; }
+.plate p { grid-column: 1 / -1; font-size: 16px; line-height: 1.55; }
 .plate:hover h2 { text-decoration: underline; text-underline-offset: 5px; }
 .plate img, .band img { border-radius: 10px; display: block; }
 
@@ -101,7 +103,7 @@ main { flex: 1; }
 @media (max-width: 860px) {
   .shelf { gap: 56px; }
   .shelf section { grid-template-columns: 1fr; gap: 24px; }
-  .plate { min-height: 0; }
+  .plate { position: static; }
   .read { display: block; }
   .toc { margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
   .toc ol { position: static; }
